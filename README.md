@@ -73,4 +73,4 @@ Dataset: Street Posting Box Information (郵箱資訊) provided by Hongkong Post
 - [Chat Overlay](https://github.com/kongjjj2k3/Chat-Overlay) : **An Android Transparent Youtube/Twitch/Kick Chat viewer app for IRL streaming.**
 - [OBS Viewer Overlay](https://github.com/kongjjj2k3/OBS-Viewer-Overlay) : **Overlay to display Twitch, Youtube, Kick live viewer count in OBS33.**
 - [MediaMTX-server-bitrate-html](https://github.com/kongjjj2k3/MediaMTX-server-bitrate-html) : **HTML for OBS overlay that shows current bitrate of MediaMTX RTMP & SRT servers.**
-- [My Passwords Locker](https://github.com/kongjjj2k3/My-Passwords-Locker) : **一個極致安全、簡潔美觀、完全離線的 Android 中文密碼保管庫程式。**
+- [My Passwords Locker](https://github.com/kongjjj2k3/My-Passwords-Locker) : **An extremely secure, clean, and beautiful fully offline password vault app for Android.**
