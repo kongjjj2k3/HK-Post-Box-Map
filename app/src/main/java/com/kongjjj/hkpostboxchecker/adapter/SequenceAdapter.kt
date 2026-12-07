@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.kongjjj.hkpostboxchecker.databinding.ItemSequenceBoxBinding
 import com.kongjjj.hkpostboxchecker.model.PostBox
 import java.util.Collections
+import java.util.Locale
 import kotlin.math.abs
 
 class SequenceAdapter(
@@ -16,9 +17,17 @@ class SequenceAdapter(
     private val localItems = mutableListOf<PostBox>()
 
     fun submitList(list: List<PostBox>) {
+        val oldSize = localItems.size
         localItems.clear()
         localItems.addAll(list)
-        notifyDataSetChanged()
+        val newSize = localItems.size
+        if (oldSize == 0 && newSize > 0) {
+            notifyItemRangeInserted(0, newSize)
+        } else if (oldSize > 0 && newSize == 0) {
+            notifyItemRangeRemoved(0, oldSize)
+        } else if (newSize > 0) {
+            notifyItemRangeChanged(0, maxOf(oldSize, newSize))
+        }
     }
 
     fun onItemMove(fromPosition: Int, toPosition: Int): Boolean {
@@ -56,7 +65,7 @@ class SequenceAdapter(
         RecyclerView.ViewHolder(binding.root) {
 
         fun bind(postBox: PostBox, position: Int) {
-            binding.tvSequenceNum.text = (position + 1).toString()
+            binding.tvSequenceNum.text = String.format(Locale.US, "%d", position + 1)
             binding.tvSeqBoxName.text = postBox.getDisplayName(isTc)
             binding.tvSeqBoxAddress.text = postBox.getDisplayAddress(isTc)
 
