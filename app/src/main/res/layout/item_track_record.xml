@@ -28,7 +28,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:layout_marginEnd="8dp"
-                android:contentDescription="Track icon"
+                android:contentDescription="@string/track_icon_desc"
                 android:src="@drawable/ic_track_history"
                 app:tint="#64B5F6" />
 
@@ -47,7 +47,7 @@
                 android:layout_width="36dp"
                 android:layout_height="36dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Delete track"
+                android:contentDescription="@string/delete_track_desc"
                 android:src="@android:drawable/ic_menu_delete"
                 app:tint="#FF5252" />
         </LinearLayout>
@@ -94,7 +94,7 @@
             android:layout_width="match_parent"
             android:layout_height="40dp"
             android:layout_marginTop="10dp"
-            android:text="在地圖上顯示軌跡"
+            android:text="@string/show_on_map"
             android:textColor="#64B5F6"
             android:textSize="13sp"
             app:cornerRadius="8dp"
@@ -107,7 +107,7 @@
             android:layout_width="match_parent"
             android:layout_height="40dp"
             android:layout_marginTop="6dp"
-            android:text="另存為 .gpx 檔案"
+            android:text="@string/export_gpx"
             android:textColor="#FFD54F"
             android:textSize="13sp"
             app:cornerRadius="8dp"

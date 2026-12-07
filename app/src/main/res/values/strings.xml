@@ -44,6 +44,8 @@
     <string name="clear">清空</string>
     <string name="empty_seq_hint">尚未加入任何郵箱目標\n在地圖點擊郵箱即可加入預定順序</string>
     <string name="drag_handle">拖曳手柄</string>
+    <string name="list_icon_desc">順序列表圖示</string>
+    <string name="remove_item_desc">移除項目</string>
 
     <!-- Track History Strings -->
     <string name="track_history_title">GPS 軌跡記錄</string>
@@ -51,6 +53,8 @@
     <string name="empty_track_history">尚無已儲存的軌跡記錄</string>
     <string name="show_on_map">在地圖上顯示軌跡</string>
     <string name="export_gpx">另存為 .gpx 檔案</string>
+    <string name="track_icon_desc">軌跡圖示</string>
+    <string name="delete_track_desc">刪除軌跡</string>
 
     <!-- Zoom Slider Strings -->
     <string name="zoom_slider_title">調整地圖縮放 (Zoom Level)</string>

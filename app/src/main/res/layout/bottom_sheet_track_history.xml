@@ -27,7 +27,7 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_marginEnd="8dp"
-            android:contentDescription="Track history icon"
+            android:contentDescription="@string/track_icon_desc"
             android:src="@drawable/ic_track_history"
             app:tint="#64B5F6" />
 
@@ -36,7 +36,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="GPS 軌跡記錄"
+            android:text="@string/track_history_title"
             android:textColor="#F0F0F0"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -46,7 +46,7 @@
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="隱藏顯示軌跡"
+            android:text="@string/hide_displayed_track"
             android:textColor="#FF5252"
             android:textSize="13sp" />
     </LinearLayout>
@@ -63,7 +63,7 @@
         android:layout_width="match_parent"
         android:layout_height="120dp"
         android:gravity="center"
-        android:text="尚無已儲存的軌跡記錄"
+        android:text="@string/empty_track_history"
         android:textColor="#808080"
         android:textSize="14sp"
         android:visibility="gone" />
