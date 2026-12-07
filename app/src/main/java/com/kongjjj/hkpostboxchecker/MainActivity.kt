@@ -2,17 +2,14 @@ package com.kongjjj.hkpostboxchecker
 
 import android.Manifest
 import android.content.ComponentName
-import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
-import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
-import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.Bundle
@@ -30,6 +27,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.appcompat.widget.SearchView
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.drawable.toDrawable
+import androidx.core.graphics.toColorInt
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
@@ -374,16 +374,21 @@ class MainActivity : AppCompatActivity() {
         btnDelete.setOnClickListener {
             val isTcCurrent = viewModel.uiState.value.isTraditionalChinese
             val boxName = postBox.getDisplayName(isTcCurrent)
+            val delTitle = if (isTcCurrent) "刪除郵箱" else "Delete Post Box"
+            val delMsg = if (isTcCurrent) "確定要刪除「$boxName」嗎？" else "Are you sure to delete '$boxName'?"
+            val posText = if (isTcCurrent) "刪除" else "Delete"
+            val negText = if (isTcCurrent) "取消" else "Cancel"
+
             AlertDialog.Builder(this)
-                .setTitle(if (isTcCurrent) "刪除郵箱" else "Delete Post Box")
-                .setMessage(if (isTcCurrent) "確定要刪除「$boxName」嗎？" else "Are you sure to delete '$boxName'?")
-                .setPositiveButton(if (isTcCurrent) "刪除" else "Delete") { _, _ ->
+                .setTitle(delTitle)
+                .setMessage(delMsg)
+                .setPositiveButton(posText) { _, _ ->
                     viewModel.deletePostBox(postBox.id)
                     editDialog.dismiss()
                     val msg = if (isTcCurrent) "已成功刪除郵箱！" else "Post box deleted successfully!"
                     Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
                 }
-                .setNegativeButton(if (isTcCurrent) "取消" else "Cancel", null)
+                .setNegativeButton(negText, null)
                 .show()
         }
 
@@ -507,6 +512,12 @@ class MainActivity : AppCompatActivity() {
         val selectedCode = viewModel.uiState.value.selectedDistrict
         chipGroup.removeAllViews()
 
+        val activeBgColor = "#D32F2F".toColorInt()
+        val inactiveBgColor = "#2A2A2A".toColorInt()
+        val activeTextColor = "#FFFFFF".toColorInt()
+        val inactiveTextColor = "#E0E0E0".toColorInt()
+        val strokeColor = "#383838".toColorInt()
+
         districts.forEach { (code, label) ->
             val chipBackgroundColorStateList = ColorStateList(
                 arrayOf(
@@ -514,8 +525,8 @@ class MainActivity : AppCompatActivity() {
                     intArrayOf()
                 ),
                 intArrayOf(
-                    Color.parseColor("#D32F2F"),
-                    Color.parseColor("#2A2A2A")
+                    activeBgColor,
+                    inactiveBgColor
                 )
             )
             val chipTextColorStateList = ColorStateList(
@@ -524,8 +535,8 @@ class MainActivity : AppCompatActivity() {
                     intArrayOf()
                 ),
                 intArrayOf(
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#E0E0E0")
+                    activeTextColor,
+                    inactiveTextColor
                 )
             )
 
@@ -536,7 +547,7 @@ class MainActivity : AppCompatActivity() {
                 chipBackgroundColor = chipBackgroundColorStateList
                 setTextColor(chipTextColorStateList)
                 chipStrokeWidth = 2f
-                chipStrokeColor = ColorStateList.valueOf(Color.parseColor("#383838"))
+                chipStrokeColor = ColorStateList.valueOf(strokeColor)
                 setOnClickListener {
                     viewModel.setDistrictFilter(code)
                 }
@@ -625,7 +636,7 @@ class MainActivity : AppCompatActivity() {
         activePolyline = null
         mapView.invalidate()
 
-        if (record == null || record.points.size < 2) {
+        if ((record == null) || (record.points.size < 2)) {
             val msg = if (isTc) "記錄點或移動距離過少，未儲存" else "Track points too few to save"
             Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
             return
@@ -682,9 +693,9 @@ class MainActivity : AppCompatActivity() {
     private fun updateTrackingUiAndOverlay(state: TrackingState) {
         if (state.isTracking) {
             binding.fabTracking.setImageResource(R.drawable.ic_record_stop)
-            binding.fabTracking.imageTintList = ColorStateList.valueOf(Color.parseColor("#4CAF50"))
+            binding.fabTracking.imageTintList = ColorStateList.valueOf("#4CAF50".toColorInt())
 
-            val trackColor = if (useRedTrackingLine) Color.parseColor("#FF1744") else Color.parseColor("#00E676")
+            val trackColor = if (useRedTrackingLine) "#FF1744".toColorInt() else "#00E676".toColorInt()
             val geoPoints = state.points.map { GeoPoint(it.latitude, it.longitude) }
 
             if (activePolyline == null) {
@@ -700,7 +711,7 @@ class MainActivity : AppCompatActivity() {
             mapView.invalidate()
         } else {
             binding.fabTracking.setImageResource(R.drawable.ic_record_start)
-            binding.fabTracking.imageTintList = ColorStateList.valueOf(Color.parseColor("#D32F2F"))
+            binding.fabTracking.imageTintList = ColorStateList.valueOf("#D32F2F".toColorInt())
         }
     }
 
@@ -718,7 +729,7 @@ class MainActivity : AppCompatActivity() {
 
         // Create cyan history polyline
         displayedHistoryPolyline = Polyline(mapView).apply {
-            outlinePaint.color = Color.parseColor("#40C4FF")
+            outlinePaint.color = "#40C4FF".toColorInt()
             outlinePaint.strokeWidth = 14f
             setPoints(geoPoints)
         }
@@ -921,7 +932,7 @@ class MainActivity : AppCompatActivity() {
                                 val newLng = m.position.longitude
                                 val updated = postBox.copy(latitude = newLat, longitude = newLng)
                                 viewModel.updatePostBox(updated)
-                                val msg = if (isTc) "已更新郵箱位置：${updated.getDisplayName(isTc)}\n(${String.format(Locale.US, "%.5f", newLat)}, ${String.format(Locale.US, "%.5f", newLng)})" else "Updated box position: ${updated.getDisplayName(isTc)}"
+                                val msg = if (isTc) "已更新郵箱位置：${updated.getDisplayName(true)}\n(${String.format(Locale.US, "%.5f", newLat)}, ${String.format(Locale.US, "%.5f", newLng)})" else "Updated box position: ${updated.getDisplayName(false)}"
                                 Toast.makeText(this@MainActivity, msg, Toast.LENGTH_SHORT).show()
                             }
                         }
@@ -958,18 +969,18 @@ class MainActivity : AppCompatActivity() {
         plannedRouteMarkers.clear()
 
         if (!isActive || plannedBoxes.isEmpty()) {
-            binding.fabPlannedRoute.imageTintList = ColorStateList.valueOf(Color.parseColor("#757575"))
+            binding.fabPlannedRoute.imageTintList = ColorStateList.valueOf("#757575".toColorInt())
             mapView.invalidate()
             return
         }
 
-        binding.fabPlannedRoute.imageTintList = ColorStateList.valueOf(Color.parseColor("#FF6F00"))
+        binding.fabPlannedRoute.imageTintList = ColorStateList.valueOf("#FF6F00".toColorInt())
 
         val geoPoints = plannedBoxes.map { GeoPoint(it.latitude, it.longitude) }
 
         if (geoPoints.size >= 2) {
             plannedRoutePolyline = Polyline(mapView).apply {
-                outlinePaint.color = Color.parseColor("#FFB300")
+                outlinePaint.color = "#FFB300".toColorInt()
                 outlinePaint.strokeWidth = 14f
                 setPoints(geoPoints)
             }
@@ -980,7 +991,7 @@ class MainActivity : AppCompatActivity() {
         plannedBoxes.forEachIndexed { index, postBox ->
             val sequenceMarker = Marker(mapView).apply {
                 position = GeoPoint(postBox.latitude, postBox.longitude)
-                title = if (isTc) "目標 #${index + 1}: ${postBox.getDisplayName(isTc)}" else "Target #${index + 1}: ${postBox.getDisplayName(isTc)}"
+                title = if (isTc) "目標 #${index + 1}: ${postBox.getDisplayName(true)}" else "Target #${index + 1}: ${postBox.getDisplayName(false)}"
                 snippet = postBox.getDisplayAddress(isTc)
                 icon = createSequenceMarkerIcon(index + 1)
                 setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
@@ -998,11 +1009,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun createSequenceMarkerIcon(sequenceNum: Int): Drawable {
         val size = (36 * resources.displayMetrics.density).toInt()
-        val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(size, size)
         val canvas = Canvas(bitmap)
 
         val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#FFB300")
+            color = "#FFB300".toColorInt()
             style = Paint.Style.FILL
         }
         canvas.drawCircle(size / 2f, size / 2f, size / 2f, bgPaint)
@@ -1015,7 +1026,7 @@ class MainActivity : AppCompatActivity() {
         canvas.drawCircle(size / 2f, size / 2f, size / 2f - 2f, borderPaint)
 
         val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#121212")
+            color = "#121212".toColorInt()
             textSize = 16f * resources.displayMetrics.density
             typeface = Typeface.DEFAULT_BOLD
             textAlign = Paint.Align.CENTER
@@ -1023,7 +1034,7 @@ class MainActivity : AppCompatActivity() {
         val yPos = size / 2f - (textPaint.descent() + textPaint.ascent()) / 2f
         canvas.drawText(sequenceNum.toString(), size / 2f, yPos, textPaint)
 
-        return BitmapDrawable(resources, bitmap)
+        return bitmap.toDrawable(resources)
     }
 
     private fun focusOnPostBox(postBox: PostBox) {
@@ -1052,7 +1063,7 @@ class MainActivity : AppCompatActivity() {
                 val sheet = SettingsBottomSheet.newInstance(useRedTrackingLine).apply {
                     onToggleTrackColorListener = { isRed ->
                         useRedTrackingLine = isRed
-                        val color = if (useRedTrackingLine) Color.parseColor("#FF1744") else Color.parseColor("#00E676")
+                        val color = if (useRedTrackingLine) "#FF1744".toColorInt() else "#00E676".toColorInt()
                         activePolyline?.outlinePaint?.color = color
                         mapView.invalidate()
                         updateLanguageUi(viewModel.uiState.value.isTraditionalChinese)
