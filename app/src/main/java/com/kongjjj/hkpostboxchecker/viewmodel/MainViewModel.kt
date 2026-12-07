@@ -2,6 +2,7 @@ package com.kongjjj.hkpostboxchecker.viewmodel
 
 import android.app.Application
 import android.content.Context
+import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.kongjjj.hkpostboxchecker.model.PostBox
@@ -27,7 +28,7 @@ data class UiState(
     val viewMode: ViewMode = ViewMode.MAP,
     val isPlannedRouteActive: Boolean = false,
     val plannedPostBoxes: List<PostBox> = emptyList(),
-    val isEditModeEnabled: Boolean = false
+    val isEditModeEnabled: Boolean = false,
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -187,16 +188,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         persistPlannedRoute(currentList, newActive)
     }
 
-    fun movePlannedPostBox(fromPos: Int, toPos: Int) {
-        val currentList = _uiState.value.plannedPostBoxes.toMutableList()
-        if (fromPos in currentList.indices && toPos in currentList.indices) {
-            val item = currentList.removeAt(fromPos)
-            currentList.add(toPos, item)
-            _uiState.value = _uiState.value.copy(plannedPostBoxes = currentList)
-            persistPlannedRoute(currentList, _uiState.value.isPlannedRouteActive)
-        }
-    }
-
     fun updateAllPlannedPostBoxes(newList: List<PostBox>) {
         _uiState.value = _uiState.value.copy(plannedPostBoxes = newList)
         persistPlannedRoute(newList, _uiState.value.isPlannedRouteActive)
@@ -209,10 +200,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun persistPlannedRoute(plannedBoxes: List<PostBox>, isActive: Boolean) {
         val idsString = plannedBoxes.joinToString(",") { it.id.toString() }
-        prefs.edit()
-            .putString(KEY_PLANNED_BOX_IDS, idsString)
-            .putBoolean(KEY_PLANNED_ROUTE_ACTIVE, isActive)
-            .apply()
+        prefs.edit {
+            putString(KEY_PLANNED_BOX_IDS, idsString)
+            putBoolean(KEY_PLANNED_ROUTE_ACTIVE, isActive)
+        }
     }
 
     private fun loadSavedPlannedRoute(allPostBoxes: List<PostBox>): Pair<List<PostBox>, Boolean> {
@@ -235,8 +226,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val enUpper = pb.districtEn.uppercase()
                 enUpper.equals(dUpper, ignoreCase = true) ||
                         pb.districtTc.contains(district, ignoreCase = true) ||
-                        (dUpper.contains("CENTRAL") && (enUpper.contains("CENTRAL") || pb.districtTc.contains("中西區"))) ||
-                        (dUpper.contains("ISLANDS") && (enUpper.contains("ISLANDS") || pb.districtTc.contains("離島區")))
+                        ((dUpper.contains("CENTRAL")) && (enUpper.contains("CENTRAL") || pb.districtTc.contains("中西區"))) ||
+                        ((dUpper.contains("ISLANDS")) && (enUpper.contains("ISLANDS") || pb.districtTc.contains("離島區")))
             }
         }
         if (query.isNotBlank()) {
