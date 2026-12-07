@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.net.toUri
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.kongjjj.hkpostboxchecker.databinding.BottomSheetPostboxDetailBinding
 import com.kongjjj.hkpostboxchecker.model.PostBox
@@ -97,13 +98,13 @@ class PostBoxDetailBottomSheet : BottomSheetDialogFragment() {
 
         binding.btnNavigate.text = if (isTc) "在 Google 地圖中開啟導航" else "Open Navigation in Google Maps"
         binding.btnNavigate.setOnClickListener {
-            val gmmIntentUri = Uri.parse("geo:${box.latitude},${box.longitude}?q=${box.latitude},${box.longitude}(${Uri.encode(box.getDisplayName(isTc))})")
+            val gmmIntentUri = "geo:${box.latitude},${box.longitude}?q=${box.latitude},${box.longitude}(${Uri.encode(box.getDisplayName(isTc))})".toUri()
             val mapIntent = Intent(Intent.ACTION_VIEW, gmmIntentUri)
             mapIntent.setPackage("com.google.android.apps.maps")
             if (mapIntent.resolveActivity(requireContext().packageManager) != null) {
                 startActivity(mapIntent)
             } else {
-                val browserUri = Uri.parse("https://www.google.com/maps/search/?api=1&query=${box.latitude},${box.longitude}")
+                val browserUri = "https://www.google.com/maps/search/?api=1&query=${box.latitude},${box.longitude}".toUri()
                 startActivity(Intent(Intent.ACTION_VIEW, browserUri))
             }
         }
