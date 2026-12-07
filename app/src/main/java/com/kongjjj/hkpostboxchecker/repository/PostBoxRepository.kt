@@ -64,11 +64,10 @@ class PostBoxRepository(private val context: Context) {
                 }
             }
 
-            var jsonString: String? = null
-            if (forceRefresh) {
-                jsonString = fetchFromUrl(CSDI_FILE_API_URL) ?: fetchFromUrl(CSDI_DATAQUERY_API_URL)
+            val jsonString = if (forceRefresh) {
+                fetchFromUrl(CSDI_FILE_API_URL) ?: fetchFromUrl(CSDI_DATAQUERY_API_URL)
             } else {
-                jsonString = loadFromAssets() ?: fetchFromUrl(CSDI_FILE_API_URL) ?: fetchFromUrl(CSDI_DATAQUERY_API_URL)
+                loadFromAssets() ?: fetchFromUrl(CSDI_FILE_API_URL) ?: fetchFromUrl(CSDI_DATAQUERY_API_URL)
             }
 
             if (jsonString != null) {
@@ -108,7 +107,7 @@ class PostBoxRepository(private val context: Context) {
             } else {
                 null
             }
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         }
     }
@@ -116,7 +115,7 @@ class PostBoxRepository(private val context: Context) {
     private fun loadFromAssets(): String? {
         return try {
             context.assets.open(ASSET_FILE_NAME).bufferedReader().use { it.readText() }
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         }
     }
@@ -127,14 +126,14 @@ class PostBoxRepository(private val context: Context) {
         val result = mutableListOf<PostBox>()
 
         for (i in 0 until features.size()) {
-            val feature = features.get(i).asJsonObject
+            val feature = features[i].asJsonObject
             val props = feature.getAsJsonObject("properties") ?: JsonObject()
             val geom = feature.getAsJsonObject("geometry")
 
             var lat = props.optDouble("Latitude", 0.0)
             var lng = props.optDouble("Longitude", 0.0)
 
-            if ((lat == 0.0 || lng == 0.0) && geom != null && geom.has("coordinates")) {
+            if ((lat == 0.0 || lng == 0.0) && (geom != null) && geom.has("coordinates")) {
                 val coords = geom.getAsJsonArray("coordinates")
                 if (coords != null && coords.size() >= 2) {
                     lng = coords.get(0).asDouble
@@ -167,7 +166,7 @@ class PostBoxRepository(private val context: Context) {
                 remarksEn = props.optString("RemarksEN"),
                 remarksTc = props.optString("RemarksTC"),
                 latitude = lat,
-                longitude = lng
+                longitude = lng,
             )
             result.add(postBox)
         }
@@ -181,11 +180,11 @@ class PostBoxRepository(private val context: Context) {
 
     private fun JsonObject.optInt(key: String, default: Int = 0): Int {
         if (!has(key) || get(key).isJsonNull) return default
-        return try { get(key).asInt } catch (e: Exception) { default }
+        return try { get(key).asInt } catch (_: Exception) { default }
     }
 
     private fun JsonObject.optDouble(key: String, default: Double = 0.0): Double {
         if (!has(key) || get(key).isJsonNull) return default
-        return try { get(key).asDouble } catch (e: Exception) { default }
+        return try { get(key).asDouble } catch (_: Exception) { default }
     }
 }
