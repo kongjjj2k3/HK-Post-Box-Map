@@ -10,19 +10,24 @@ import com.kongjjj.hkpostboxchecker.model.PostBox
 
 class PostBoxAdapter(
     private var isTc: Boolean = true,
-    private val onItemClick: (PostBox) -> Unit
+    private val onItemClick: (PostBox) -> Unit,
 ) : ListAdapter<PostBox, PostBoxAdapter.PostBoxViewHolder>(PostBoxDiffCallback()) {
 
     fun updateLanguage(isTc: Boolean) {
-        this.isTc = isTc
-        notifyDataSetChanged()
+        if (this.isTc != isTc) {
+            this.isTc = isTc
+            val count = itemCount
+            if (count > 0) {
+                notifyItemRangeChanged(0, count)
+            }
+        }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PostBoxViewHolder {
         val binding = ItemPostBoxBinding.inflate(
             LayoutInflater.from(parent.context),
             parent,
-            false
+            false,
         )
         return PostBoxViewHolder(binding)
     }
@@ -38,7 +43,7 @@ class PostBoxAdapter(
             binding.tvItemTitle.text = postBox.getDisplayName(isTc)
             binding.tvItemAddress.text = postBox.getDisplayAddress(isTc)
             binding.tvItemDistrict.text = postBox.getDisplayDistrict(isTc)
-            
+
             val collectionTime = postBox.getDisplayCollectionTime(isTc)
             val prefix = if (isTc) "截郵時間: " else "Collection: "
             binding.tvItemCollection.text = if (collectionTime.isNotBlank()) "$prefix$collectionTime" else ""
