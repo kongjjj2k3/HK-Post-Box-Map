@@ -6,10 +6,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.kongjjj.hkpostboxchecker.databinding.ItemSequenceBoxBinding
 import com.kongjjj.hkpostboxchecker.model.PostBox
 import java.util.Collections
+import kotlin.math.abs
 
 class SequenceAdapter(
     private var isTc: Boolean = true,
-    private val onRemove: (PostBox) -> Unit
+    private val onRemove: (PostBox) -> Unit,
 ) : RecyclerView.Adapter<SequenceAdapter.SequenceViewHolder>() {
 
     private val localItems = mutableListOf<PostBox>()
@@ -21,11 +22,11 @@ class SequenceAdapter(
     }
 
     fun onItemMove(fromPosition: Int, toPosition: Int): Boolean {
-        if (fromPosition in localItems.indices && toPosition in localItems.indices) {
+        if ((fromPosition in localItems.indices) && (toPosition in localItems.indices)) {
             Collections.swap(localItems, fromPosition, toPosition)
             notifyItemMoved(fromPosition, toPosition)
             val start = minOf(fromPosition, toPosition)
-            val count = Math.abs(fromPosition - toPosition) + 1
+            val count = abs(fromPosition - toPosition) + 1
             notifyItemRangeChanged(start, count)
             return true
         }
@@ -40,7 +41,7 @@ class SequenceAdapter(
         val binding = ItemSequenceBoxBinding.inflate(
             LayoutInflater.from(parent.context),
             parent,
-            false
+            false,
         )
         return SequenceViewHolder(binding)
     }
@@ -55,7 +56,7 @@ class SequenceAdapter(
         RecyclerView.ViewHolder(binding.root) {
 
         fun bind(postBox: PostBox, position: Int) {
-            binding.tvSequenceNum.text = "${position + 1}"
+            binding.tvSequenceNum.text = (position + 1).toString()
             binding.tvSeqBoxName.text = postBox.getDisplayName(isTc)
             binding.tvSeqBoxAddress.text = postBox.getDisplayAddress(isTc)
 

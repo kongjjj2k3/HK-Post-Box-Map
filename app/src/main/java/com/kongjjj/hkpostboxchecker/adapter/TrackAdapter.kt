@@ -12,14 +12,14 @@ class TrackAdapter(
     private val isTc: Boolean = true,
     private val onShowOnMap: (TrackRecord) -> Unit,
     private val onExportGpx: (TrackRecord) -> Unit,
-    private val onDelete: (TrackRecord) -> Unit
+    private val onDelete: (TrackRecord) -> Unit,
 ) : ListAdapter<TrackRecord, TrackAdapter.TrackViewHolder>(TrackDiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TrackViewHolder {
         val binding = ItemTrackRecordBinding.inflate(
             LayoutInflater.from(parent.context),
             parent,
-            false
+            false,
         )
         return TrackViewHolder(binding)
     }
@@ -38,9 +38,9 @@ class TrackAdapter(
             val distPrefix = if (isTc) "距離: " else "Distance: "
             val timePrefix = if (isTc) "時間: " else "Duration: "
 
-            binding.tvTrackDate.text = "$startPrefix${track.getFormattedDate()}"
-            binding.tvTrackDistance.text = "$distPrefix${track.getFormattedDistance()}"
-            binding.tvTrackDuration.text = "$timePrefix${track.getFormattedDuration()}"
+            binding.tvTrackDate.text = startPrefix + track.getFormattedDate()
+            binding.tvTrackDistance.text = distPrefix + track.getFormattedDistance()
+            binding.tvTrackDuration.text = timePrefix + track.getFormattedDuration()
 
             binding.btnShowOnMap.text = if (isTc) "在地圖上顯示軌跡" else "Show Track on Map"
             binding.btnShowOnMap.setOnClickListener {

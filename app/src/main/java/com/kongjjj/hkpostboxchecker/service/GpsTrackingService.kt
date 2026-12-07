@@ -6,7 +6,6 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
-import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.location.Location
@@ -36,6 +35,7 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.time.Duration.Companion.seconds
 
 data class TrackingState(
     val isTracking: Boolean = false,
@@ -161,7 +161,7 @@ class GpsTrackingService : Service() {
         timerJob?.cancel()
         timerJob = serviceScope.launch {
             while (_trackingState.value.isTracking) {
-                delay(1000L)
+                delay(1.seconds)
                 val current = _trackingState.value
                 val seconds = (System.currentTimeMillis() - current.startTime) / 1000
                 _trackingState.value = current.copy(durationSeconds = seconds)
