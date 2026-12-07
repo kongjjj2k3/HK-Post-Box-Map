@@ -119,11 +119,11 @@ class SettingsBottomSheet : BottomSheetDialogFragment() {
             @Suppress("DEPRECATION")
             val vCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pInfo.longVersionCode else pInfo.versionCode.toLong()
             "v$vName (Build $vCode)"
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             "v1.0"
         }
         val appTitle = if (isTc) "香港郵箱地圖 " else "HK Post Box Map "
-        binding.tvAppVersion.text = "$appTitle$versionStr  by kongjjj"
+        binding.tvAppVersion.text = getString(R.string.app_version_format, appTitle, versionStr)
     }
 
     override fun onDestroyView() {
