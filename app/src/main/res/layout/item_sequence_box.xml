@@ -58,24 +58,16 @@
                 tools:text="港鐵何文田站B2出口外/忠孝街" />
         </LinearLayout>
 
-        <!-- Up / Down Action Buttons -->
-        <ImageButton
-            android:id="@+id/btn_move_up"
+        <!-- Drag Handle Icon -->
+        <ImageView
+            android:id="@+id/iv_drag_handle"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Move up"
-            android:src="@android:drawable/arrow_up_float"
-            app:tint="#64B5F6" />
-
-        <ImageButton
-            android:id="@+id/btn_move_down"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Move down"
-            android:src="@android:drawable/arrow_down_float"
-            app:tint="#64B5F6" />
+            android:layout_marginEnd="6dp"
+            android:contentDescription="Drag handle"
+            android:padding="4dp"
+            android:src="@drawable/ic_drag_handle"
+            app:tint="#808080" />
 
         <!-- Remove Button -->
         <ImageButton
