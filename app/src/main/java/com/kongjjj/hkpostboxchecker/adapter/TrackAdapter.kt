@@ -5,6 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.kongjjj.hkpostboxchecker.R
 import com.kongjjj.hkpostboxchecker.databinding.ItemTrackRecordBinding
 import com.kongjjj.hkpostboxchecker.model.TrackRecord
 
@@ -32,15 +33,16 @@ class TrackAdapter(
         RecyclerView.ViewHolder(binding.root) {
 
         fun bind(track: TrackRecord) {
+            val context = binding.root.context
             binding.tvTrackTitle.text = track.title
 
-            val startPrefix = if (isTc) "開始時間: " else "Start: "
-            val distPrefix = if (isTc) "距離: " else "Distance: "
-            val timePrefix = if (isTc) "時間: " else "Duration: "
+            val startRes = if (isTc) R.string.track_start_time_format_tc else R.string.track_start_time_format_en
+            val distRes = if (isTc) R.string.track_distance_format_tc else R.string.track_distance_format_en
+            val timeRes = if (isTc) R.string.track_duration_format_tc else R.string.track_duration_format_en
 
-            binding.tvTrackDate.text = startPrefix + track.getFormattedDate()
-            binding.tvTrackDistance.text = distPrefix + track.getFormattedDistance()
-            binding.tvTrackDuration.text = timePrefix + track.getFormattedDuration()
+            binding.tvTrackDate.text = context.getString(startRes, track.getFormattedDate())
+            binding.tvTrackDistance.text = context.getString(distRes, track.getFormattedDistance())
+            binding.tvTrackDuration.text = context.getString(timeRes, track.getFormattedDuration())
 
             binding.btnShowOnMap.text = if (isTc) "在地圖上顯示軌跡" else "Show Track on Map"
             binding.btnShowOnMap.setOnClickListener {

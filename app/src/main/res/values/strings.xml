@@ -55,6 +55,12 @@
     <string name="export_gpx">另存為 .gpx 檔案</string>
     <string name="track_icon_desc">軌跡圖示</string>
     <string name="delete_track_desc">刪除軌跡</string>
+    <string name="track_start_time_format_tc">開始時間: %1$s</string>
+    <string name="track_start_time_format_en">Start: %1$s</string>
+    <string name="track_distance_format_tc">距離: %1$s</string>
+    <string name="track_distance_format_en">Distance: %1$s</string>
+    <string name="track_duration_format_tc">時間: %1$s</string>
+    <string name="track_duration_format_en">Duration: %1$s</string>
 
     <!-- Zoom Slider Strings -->
     <string name="zoom_slider_title">調整地圖縮放 (Zoom Level)</string>
