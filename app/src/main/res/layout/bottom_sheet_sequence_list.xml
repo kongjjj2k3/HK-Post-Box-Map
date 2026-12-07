@@ -23,23 +23,19 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_marginEnd="8dp"
-            android:contentDescription="@string/list_icon_desc"
-            android:src="@drawable/ic_list_ordered"
-            app:tint="#FFB300" />
-
         <TextView
             android:id="@+id/tv_seq_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:drawablePadding="8dp"
+            android:gravity="center_vertical"
             android:text="@string/sequence_title"
             android:textColor="#F0F0F0"
             android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            app:drawableStartCompat="@drawable/ic_list_ordered"
+            app:drawableTint="#FFB300" />
 
         <Button
             android:id="@+id/btn_clear_seq"
