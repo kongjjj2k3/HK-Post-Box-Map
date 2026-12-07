@@ -17,7 +17,6 @@ import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.Bundle
 import android.os.IBinder
-import android.preference.PreferenceManager
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -64,6 +63,7 @@ import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.tileprovider.tilesource.XYTileSource
 import org.osmdroid.util.BoundingBox
 import org.osmdroid.util.GeoPoint
+import org.osmdroid.views.CustomZoomButtonsController
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.MapEventsOverlay
 import org.osmdroid.views.overlay.Marker
@@ -73,6 +73,7 @@ import org.osmdroid.views.overlay.mylocation.MyLocationNewOverlay
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.math.roundToInt
 
 class MainActivity : AppCompatActivity() {
 
@@ -102,10 +103,13 @@ class MainActivity : AppCompatActivity() {
     private var selectedTileSourceIndex = 0
     private val tileSourceMapTilerOmt = XYTileSource(
         "MapTiler_OMT",
-        0, 19, 256, ".png",
+        0,
+        19,
+        256,
+        ".png",
         arrayOf(
             "https://a.tile.openstreetmap.fr/hot/",
-            "https://b.tile.openstreetmap.fr/hot/"
+            "https://b.tile.openstreetmap.fr/hot/",
         )
     )
 
@@ -146,9 +150,9 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // osmdroid configuration
+        // osmdroid configuration using non-deprecated shared preferences
         Configuration.getInstance().userAgentValue = packageName
-        Configuration.getInstance().load(this, PreferenceManager.getDefaultSharedPreferences(this))
+        Configuration.getInstance().load(this, getSharedPreferences("osmdroid_prefs", MODE_PRIVATE))
 
         trackRepository = TrackRepository(applicationContext)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -165,7 +169,7 @@ class MainActivity : AppCompatActivity() {
         setupMapView()
         setupRecyclerView()
         setupSearchView()
-        setupDistrictChips(true)
+        setupDistrictChips(isTc = true)
         setupFabButtons()
         observeViewModel()
     }
@@ -188,7 +192,7 @@ class MainActivity : AppCompatActivity() {
         mapView = binding.contentMain.mapView
         mapView.setTileSource(TileSourceFactory.MAPNIK)
         mapView.setMultiTouchControls(true)
-        mapView.setBuiltInZoomControls(false)
+        mapView.zoomController.setVisibility(CustomZoomButtonsController.Visibility.NEVER)
 
         // Set tile DPI scaling & scale factor to 1.00f
         mapView.isTilesScaledToDpi = true
@@ -200,18 +204,20 @@ class MainActivity : AppCompatActivity() {
         mapView.controller.setZoom(13.0)
         mapView.controller.setCenter(hkCenterPoint)
 
-        mapView.addMapListener(object : MapListener {
-            override fun onScroll(event: ScrollEvent?): Boolean {
-                return false
-            }
-
-            override fun onZoom(event: ZoomEvent?): Boolean {
-                runOnUiThread {
-                    updateZoomLevelDisplay()
+        mapView.addMapListener(
+            object : MapListener {
+                override fun onScroll(event: ScrollEvent?): Boolean {
+                    return false
                 }
-                return false
+
+                override fun onZoom(event: ZoomEvent?): Boolean {
+                    runOnUiThread {
+                        updateZoomLevelDisplay()
+                    }
+                    return false
+                }
             }
-        })
+        )
 
         // Map events overlay for long press to add new postbox
         val mapEventsReceiver = object : MapEventsReceiver {
@@ -220,7 +226,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun longPressHelper(p: GeoPoint?): Boolean {
-                if (viewModel.uiState.value.isEditModeEnabled && p != null) {
+                if (viewModel.uiState.value.isEditModeEnabled && (p != null)) {
                     showAddPostBoxDialog(p.latitude, p.longitude)
                     return true
                 }
@@ -292,7 +298,7 @@ class MainActivity : AppCompatActivity() {
         tvTitle.text = if (isTc) "調整地圖縮放 (Zoom Level)" else "Map Zoom Level"
 
         val rawZoom = mapView.zoomLevelDouble.toFloat().coerceIn(10.0f, 19.0f)
-        val roundedZoom = (Math.round(rawZoom * 10f) / 10f).coerceIn(10.0f, 19.0f)
+        val roundedZoom = ((rawZoom * 10f).roundToInt() / 10f).coerceIn(10.0f, 19.0f)
         slider.value = roundedZoom
         tvValue.text = String.format(Locale.getDefault(), "%.1f", roundedZoom)
 
@@ -366,16 +372,18 @@ class MainActivity : AppCompatActivity() {
             .create()
 
         btnDelete.setOnClickListener {
+            val isTcCurrent = viewModel.uiState.value.isTraditionalChinese
+            val boxName = postBox.getDisplayName(isTcCurrent)
             AlertDialog.Builder(this)
-                .setTitle(if (isTc) "刪除郵箱" else "Delete Post Box")
-                .setMessage(if (isTc) "確定要刪除「${postBox.getDisplayName(isTc)}」嗎？" else "Are you sure to delete '${postBox.getDisplayName(isTc)}'?")
-                .setPositiveButton(if (isTc) "刪除" else "Delete") { _, _ ->
+                .setTitle(if (isTcCurrent) "刪除郵箱" else "Delete Post Box")
+                .setMessage(if (isTcCurrent) "確定要刪除「$boxName」嗎？" else "Are you sure to delete '$boxName'?")
+                .setPositiveButton(if (isTcCurrent) "刪除" else "Delete") { _, _ ->
                     viewModel.deletePostBox(postBox.id)
                     editDialog.dismiss()
-                    val msg = if (isTc) "已成功刪除郵箱！" else "Post box deleted successfully!"
+                    val msg = if (isTcCurrent) "已成功刪除郵箱！" else "Post box deleted successfully!"
                     Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
                 }
-                .setNegativeButton(if (isTc) "取消" else "Cancel", null)
+                .setNegativeButton(if (isTcCurrent) "取消" else "Cancel", null)
                 .show()
         }
 
@@ -545,7 +553,7 @@ class MainActivity : AppCompatActivity() {
             val isTc = viewModel.uiState.value.isTraditionalChinese
             val count = viewModel.uiState.value.plannedPostBoxes.size
             val msg = if (isActive) {
-                if (isTc) "已開啟預定路徑模式 (${count} 個目標)" else "Planned route ON (${count} targets)"
+                if (isTc) "已開啟預定路徑模式 ($count 個目標)" else "Planned route ON ($count targets)"
             } else {
                 if (isTc) "已關閉預定路徑模式" else "Planned route OFF"
             }
@@ -856,7 +864,7 @@ class MainActivity : AppCompatActivity() {
                         viewModel.addPostBoxToPlannedRoute(box)
                         val num = viewModel.uiState.value.plannedPostBoxes.size
                         val name = box.getDisplayName(state.isTraditionalChinese)
-                        val toastMsg = if (state.isTraditionalChinese) "已加入預定順序 #${num}：${name}" else "Added to planned sequence #${num}: ${name}"
+                        val toastMsg = if (state.isTraditionalChinese) "已加入預定順序 #$num：$name" else "Added to planned sequence #$num: $name"
                         Toast.makeText(this@MainActivity, toastMsg, Toast.LENGTH_SHORT).show()
                     }
                     onEditPostBoxListener = { box ->
@@ -886,10 +894,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateMapMarkers(postBoxes: List<PostBox>, isTc: Boolean) {
         // Clear previous markers except location overlay, active polyline, history polyline and history/planned markers
-        val overlaysToRemove = mapView.overlays.filterIsInstance<Marker>().filter {
+        val overlaysToRemove = mapView.overlays.asSequence().filterIsInstance<Marker>().filter {
             it !in historyMarkers && it !in plannedRouteMarkers
-        }
-        mapView.overlays.removeAll(overlaysToRemove.toSet())
+        }.toSet()
+        mapView.overlays.removeAll(overlaysToRemove)
 
         val postboxDrawable = AppCompatResources.getDrawable(this, R.drawable.ic_postbox)
         val isEditMode = viewModel.uiState.value.isEditModeEnabled
@@ -1013,7 +1021,7 @@ class MainActivity : AppCompatActivity() {
             textAlign = Paint.Align.CENTER
         }
         val yPos = size / 2f - (textPaint.descent() + textPaint.ascent()) / 2f
-        canvas.drawText("$sequenceNum", size / 2f, yPos, textPaint)
+        canvas.drawText(sequenceNum.toString(), size / 2f, yPos, textPaint)
 
         return BitmapDrawable(resources, bitmap)
     }

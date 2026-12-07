@@ -27,7 +27,7 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_marginEnd="8dp"
-            android:contentDescription="Settings icon"
+            android:contentDescription="@string/settings_icon_desc"
             android:src="@drawable/ic_settings"
             app:tint="#F0F0F0" />
 
@@ -36,7 +36,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="設定"
+            android:text="@string/settings"
             android:textColor="#F0F0F0"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -68,7 +68,7 @@
                 android:id="@+id/tv_lbl_language"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="語言選擇"
+                android:text="@string/language_selection"
                 android:textColor="#FFD54F"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -85,7 +85,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="繁體中文"
+                    android:text="@string/tc"
                     android:textColor="#F0F0F0"
                     android:textSize="14sp" />
 
@@ -94,7 +94,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="English"
+                    android:text="@string/en"
                     android:textColor="#F0F0F0"
                     android:textSize="14sp" />
             </RadioGroup>
@@ -128,7 +128,7 @@
                     android:id="@+id/tv_lbl_edit_mode"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="編輯模式"
+                    android:text="@string/edit_mode"
                     android:textColor="#FFD54F"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -138,7 +138,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="開啟後可編輯郵箱資訊、拖曳 Pin 位置及長按地圖新增郵箱"
+                    android:text="@string/edit_mode_desc"
                     android:textColor="#B0B0B0"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -177,7 +177,7 @@
                     android:id="@+id/tv_lbl_refresh"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="郵箱數據"
+                    android:text="@string/postbox_data"
                     android:textColor="#FFD54F"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -187,7 +187,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="從 CSDI 平台線上更新全港郵箱最新資料 (消除本機編輯)"
+                    android:text="@string/refresh_data_desc"
                     android:textColor="#B0B0B0"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -197,7 +197,7 @@
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="38dp"
-                android:text="更新"
+                android:text="@string/refresh"
                 android:textColor="#64B5F6"
                 android:textSize="13sp"
                 app:cornerRadius="8dp"
@@ -234,7 +234,7 @@
                     android:id="@+id/tv_lbl_track_color"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="錄製軌跡顏色"
+                    android:text="@string/track_line_color"
                     android:textColor="#FFD54F"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -244,7 +244,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="切換紅色/綠色軌跡路線"
+                    android:text="@string/track_line_color_desc"
                     android:textColor="#B0B0B0"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -275,7 +275,7 @@
                 android:id="@+id/tv_lbl_about"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="關於"
+                android:text="@string/about"
                 android:textColor="#FFD54F"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -294,7 +294,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="數據來源: CSDI Portal (Hongkong Post)"
+                android:text="@string/data_source"
                 android:textColor="#B0B0B0"
                 android:textSize="12sp" />
         </LinearLayout>

@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.kongjjj.hkpostboxchecker.databinding.BottomSheetPostboxDetailBinding
 import com.kongjjj.hkpostboxchecker.model.PostBox
+import java.util.Locale
 
 class PostBoxDetailBottomSheet : BottomSheetDialogFragment() {
 
@@ -74,7 +75,7 @@ class PostBoxDetailBottomSheet : BottomSheetDialogFragment() {
         binding.lblExtraInfo.text = if (isTc) "分區與經緯度" else "SubDistrict & Coordinates"
 
         val subDistrict = box.getDisplaySubDistrict(isTc)
-        val coordsText = "(${String.format("%.5f", box.latitude)}, ${String.format("%.5f", box.longitude)})"
+        val coordsText = "(${String.format(Locale.US, "%.5f", box.latitude)}, ${String.format(Locale.US, "%.5f", box.longitude)})"
         binding.tvSubdistrictCoords.text = if (subDistrict.isNotBlank()) "$subDistrict  $coordsText" else coordsText
 
         if (isEditMode) {

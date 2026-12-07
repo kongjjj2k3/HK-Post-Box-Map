@@ -1,11 +1,64 @@
 <resources>
     <string name="app_name">香港郵箱地圖 HK Post Box Map</string>
-    <string name="action_refresh">更新數據 Refresh</string>
-    <string name="action_language">切換語言 English</string>
+    <string name="action_refresh">更新數據</string>
+    <string name="action_language">切換語言</string>
     <string name="search_hint_tc">搜尋郵箱編號、地址或地區...</string>
     <string name="search_hint_en">Search box no., address, district...</string>
     <string name="all_districts_tc">全部地區</string>
     <string name="all_districts_en">All Districts</string>
-    <string name="locate_my_position">我的位置 Locate Me</string>
-    <string name="toggle_view_mode">切換地圖/列表 View Mode</string>
+    <string name="locate_my_position">我的位置</string>
+    <string name="toggle_view_mode">切換地圖/列表</string>
+
+    <!-- Settings & Layout Strings -->
+    <string name="settings">設定</string>
+    <string name="settings_icon_desc">設定圖示</string>
+    <string name="language_selection">語言選擇</string>
+    <string name="tc">繁體中文</string>
+    <string name="en">English</string>
+    <string name="edit_mode">編輯模式</string>
+    <string name="edit_mode_desc">開啟後可編輯郵箱資訊、拖曳 Pin 位置及長按地圖新增郵箱</string>
+    <string name="postbox_data">郵箱數據</string>
+    <string name="refresh_data_desc">從 CSDI 平台線上更新全港郵箱最新資料 (消除本機編輯)</string>
+    <string name="refresh">更新</string>
+    <string name="track_line_color">錄製軌跡顏色</string>
+    <string name="track_line_color_desc">切換紅色/綠色軌跡路線</string>
+    <string name="about">關於</string>
+    <string name="data_source">數據來源: CSDI Portal (Hongkong Post)</string>
+
+    <!-- Dialog Edit Strings -->
+    <string name="edit_dialog_title">編輯郵箱資訊</string>
+    <string name="hint_box_number">郵箱名稱/編號</string>
+    <string name="hint_address_tc">中文位置/地址</string>
+    <string name="hint_address_en">英文位置/地址</string>
+    <string name="hint_district_tc">中文分區</string>
+    <string name="hint_district_en">英文分區</string>
+    <string name="hint_collection_time">截郵時間</string>
+    <string name="hint_latitude">緯度 (Latitude)</string>
+    <string name="hint_longitude">經度 (Longitude)</string>
+    <string name="delete_postbox">刪除此郵箱</string>
+
+    <!-- Sequence List Strings -->
+    <string name="sequence_title">郵箱預定順序列表</string>
+    <string name="drag_hint">提示：可手指長按項目拖曳 (Drag &amp; Drop) 手動排序</string>
+    <string name="clear">清空</string>
+    <string name="empty_seq_hint">尚未加入任何郵箱目標\n在地圖點擊郵箱即可加入預定順序</string>
+    <string name="drag_handle">拖曳手柄</string>
+
+    <!-- Track History Strings -->
+    <string name="track_history_title">GPS 軌跡記錄</string>
+    <string name="hide_displayed_track">隱藏顯示軌跡</string>
+    <string name="empty_track_history">尚無已儲存的軌跡記錄</string>
+    <string name="show_on_map">在地圖上顯示軌跡</string>
+    <string name="export_gpx">另存為 .gpx 檔案</string>
+
+    <!-- Zoom Slider Strings -->
+    <string name="zoom_slider_title">調整地圖縮放 (Zoom Level)</string>
+
+    <!-- PostBox Detail Strings -->
+    <string name="address_label">位置</string>
+    <string name="collection_time_label">截郵時間</string>
+    <string name="extra_info_label">分區與經緯度</string>
+    <string name="edit_postbox_info">編輯郵箱資訊</string>
+    <string name="add_to_planned_route">加入預定路徑順序</string>
+    <string name="open_navigation">在 Google 地圖中開啟導航</string>
 </resources>
