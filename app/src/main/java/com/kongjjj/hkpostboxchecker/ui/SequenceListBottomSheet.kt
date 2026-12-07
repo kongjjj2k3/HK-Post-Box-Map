@@ -80,14 +80,17 @@ class SequenceListBottomSheet : BottomSheetDialogFragment() {
                 @Suppress("DEPRECATION")
                 val toPos = target.adapterPosition
                 if (fromPos != RecyclerView.NO_POSITION && toPos != RecyclerView.NO_POSITION) {
-                    return sequenceAdapter.onItemMove(fromPos, toPos) { from, to ->
-                        viewModel.movePlannedPostBox(from, to)
-                    }
+                    return sequenceAdapter.onItemMove(fromPos, toPos)
                 }
                 return false
             }
 
             override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {}
+
+            override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
+                super.clearView(recyclerView, viewHolder)
+                viewModel.updateAllPlannedPostBoxes(sequenceAdapter.getItems())
+            }
         })
 
         itemTouchHelper.attachToRecyclerView(binding.recyclerSeq)

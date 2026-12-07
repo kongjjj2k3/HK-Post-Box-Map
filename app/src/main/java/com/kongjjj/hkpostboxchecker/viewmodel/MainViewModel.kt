@@ -197,6 +197,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun updateAllPlannedPostBoxes(newList: List<PostBox>) {
+        _uiState.value = _uiState.value.copy(plannedPostBoxes = newList)
+        persistPlannedRoute(newList, _uiState.value.isPlannedRouteActive)
+    }
+
     fun clearPlannedRoute() {
         _uiState.value = _uiState.value.copy(plannedPostBoxes = emptyList(), isPlannedRouteActive = false)
         persistPlannedRoute(emptyList(), false)

@@ -20,18 +20,19 @@ class SequenceAdapter(
         notifyDataSetChanged()
     }
 
-    fun onItemMove(fromPosition: Int, toPosition: Int, onCommitMove: (Int, Int) -> Unit): Boolean {
+    fun onItemMove(fromPosition: Int, toPosition: Int): Boolean {
         if (fromPosition in localItems.indices && toPosition in localItems.indices) {
             Collections.swap(localItems, fromPosition, toPosition)
             notifyItemMoved(fromPosition, toPosition)
             val start = minOf(fromPosition, toPosition)
             val count = Math.abs(fromPosition - toPosition) + 1
             notifyItemRangeChanged(start, count)
-            onCommitMove(fromPosition, toPosition)
             return true
         }
         return false
     }
+
+    fun getItems(): List<PostBox> = localItems.toList()
 
     override fun getItemCount(): Int = localItems.size
 
